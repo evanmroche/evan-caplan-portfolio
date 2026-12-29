@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DeckGrid } from "@/components/sections/deck-grid";
 import type { DeckSection } from "@/components/sections/deck-viewer";
+import { InstagramFeed } from "@/components/sections/instagram-feed";
 import decks from "./decks.json";
 
 export const metadata: Metadata = {
@@ -9,6 +10,23 @@ export const metadata: Metadata = {
 };
 
 const sections = decks as DeckSection[];
+
+function SectionHeading({ id, number, title }: { id: string; number: number; title: string }) {
+  return (
+    <div className="mb-8 md:mb-10 flex items-baseline gap-5 md:gap-8 border-b border-border/20 pb-4">
+      <span className="font-mono text-xs md:text-sm text-muted-foreground">
+        {String(number).padStart(2, "0")}
+      </span>
+      <span className="h-px w-8 self-center bg-border/60" aria-hidden />
+      <h2
+        id={`${id}-heading`}
+        className="font-display text-4xl md:text-5xl tracking-wide text-foreground"
+      >
+        {title}
+      </h2>
+    </div>
+  );
+}
 
 export default function GraphicDesignPage() {
   return (
@@ -29,21 +47,27 @@ export default function GraphicDesignPage() {
             className="scroll-mt-24 animate-fade-up"
             style={{ animationDelay: `${200 + i * 120}ms` }}
           >
-            <div className="mb-8 md:mb-10 flex items-baseline gap-5 md:gap-8 border-b border-border/20 pb-4">
-              <span className="font-mono text-xs md:text-sm text-muted-foreground">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="h-px w-8 self-center bg-border/60" aria-hidden />
-              <h2
-                id={`${section.id}-heading`}
-                className="font-display text-4xl md:text-5xl tracking-wide text-foreground"
-              >
-                {section.title}
-              </h2>
-            </div>
+            <SectionHeading id={section.id} number={i + 1} title={section.title} />
             <DeckGrid decks={section.decks} eagerCount={i === 0 ? 3 : 0} />
           </section>
         ))}
+
+        <section
+          id="the-kitchen"
+          aria-labelledby="the-kitchen-heading"
+          className="scroll-mt-24 animate-fade-up"
+          style={{ animationDelay: `${200 + sections.length * 120}ms` }}
+        >
+          <SectionHeading
+            id="the-kitchen"
+            number={sections.length + 1}
+            title="The Kitchen Pickleball"
+          />
+          <InstagramFeed
+            handle="thekitchenpickleball"
+            caption="Latest posts from The Kitchen, where I work as a digital designer."
+          />
+        </section>
       </div>
     </section>
   );
