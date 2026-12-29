@@ -18,20 +18,20 @@ export default function AboutPage() {
       </h1>
       <div className="mt-8 space-y-6 text-muted-foreground leading-relaxed animate-fade-up animate-delay-200">
         <p>
-          I&apos;m Evan Caplan — a video editor and graphic designer originally
-          from Los Angeles, currently finishing my senior year at the University
-          of Colorado Boulder.
+          I&apos;m Evan Caplan, a graphic designer and video editor from Los
+          Angeles. I&apos;m currently a digital designer at The Kitchen
+          Pickleball and a graduate of the University of Colorado Boulder.
         </p>
         <p>
-          With over 4 years of experience, I specialize in cinematic
-          storytelling, brand design, and turning creative ideas into compelling
-          visual narratives. Whether it&apos;s a short film, a brand identity,
-          or a social campaign, I bring attention to detail and a passion for
-          the craft.
+          With 5 years of experience, I specialize in brand design, digital
+          content, and cinematic storytelling, turning creative ideas into
+          compelling visuals. Whether it&apos;s a brand identity, a social
+          campaign, or a short film, I bring attention to detail and a passion
+          for the craft.
         </p>
         <p>
-          When I&apos;m not editing or designing, you&apos;ll find me
-          thrifting, at the beach, or playing pickleball.
+          When I&apos;m not designing or editing, you&apos;ll find me playing
+          pickleball.
         </p>
       </div>
       <div className="mt-8 h-px w-24 bg-primary/50 animate-fade-in animate-delay-400" />

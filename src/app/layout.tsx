@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Evan Caplan — Graphic Designer, Illustrator & Video Editor",
   description:
-    "Portfolio of Evan Caplan — graphic designer, illustrator, and video editor with 4+ years of experience in visual design and cinematic storytelling.",
+    "Portfolio of Evan Caplan — graphic designer, illustrator, and video editor with 5 years of experience in brand design, digital content, and cinematic storytelling.",
 };
 
 export default function RootLayout({
