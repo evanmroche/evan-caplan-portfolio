@@ -39,28 +39,15 @@ export default function GraphicDesignPage() {
       </header>
 
       <div className="px-6 md:px-10 max-w-7xl mx-auto space-y-20 md:space-y-28">
-        {sections.map((section, i) => (
-          <section
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-heading`}
-            className="scroll-mt-24 animate-fade-up"
-            style={{ animationDelay: `${200 + i * 120}ms` }}
-          >
-            <SectionHeading id={section.id} number={i + 1} title={section.title} />
-            <DeckGrid decks={section.decks} eagerCount={i === 0 ? 3 : 0} />
-          </section>
-        ))}
-
         <section
           id="the-kitchen"
           aria-labelledby="the-kitchen-heading"
           className="scroll-mt-24 animate-fade-up"
-          style={{ animationDelay: `${200 + sections.length * 120}ms` }}
+          style={{ animationDelay: "200ms" }}
         >
           <SectionHeading
             id="the-kitchen"
-            number={sections.length + 1}
+            number={1}
             title="The Kitchen Pickleball"
           />
           <InstagramFeed
@@ -68,6 +55,19 @@ export default function GraphicDesignPage() {
             caption="Latest posts from The Kitchen, where I work as a digital designer."
           />
         </section>
+
+        {sections.map((section, i) => (
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-heading`}
+            className="scroll-mt-24 animate-fade-up"
+            style={{ animationDelay: `${200 + (i + 1) * 120}ms` }}
+          >
+            <SectionHeading id={section.id} number={i + 2} title={section.title} />
+            <DeckGrid decks={section.decks} />
+          </section>
+        ))}
       </div>
     </section>
   );
