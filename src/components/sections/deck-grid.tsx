@@ -34,11 +34,9 @@ function whenTransitionDone(
 
 type Props = {
   decks: Deck[];
-  /** How many leading covers load eagerly (only worth it above the fold). */
-  eagerCount?: number;
 };
 
-export function DeckGrid({ decks, eagerCount = 0 }: Props) {
+export function DeckGrid({ decks }: Props) {
   const [openState, setOpenState] = useState<{
     slug: string;
     settled?: Promise<void>;
@@ -95,7 +93,7 @@ export function DeckGrid({ decks, eagerCount = 0 }: Props) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-3">
-        {decks.map((deck, i) => (
+        {decks.map((deck) => (
           <li key={deck.slug}>
             <button
               type="button"
@@ -126,7 +124,7 @@ export function DeckGrid({ decks, eagerCount = 0 }: Props) {
                   className="object-contain"
                   placeholder="blur"
                   blurDataURL={deck.cover.blurDataURL}
-                  loading={i < eagerCount ? "eager" : "lazy"}
+                  loading="lazy"
                 />
               </span>
               <span className="mt-4 flex items-baseline justify-between gap-4">
