@@ -26,13 +26,13 @@ export function InstagramFeed({ handle, caption }: Props) {
 
       <div className="@container lg:col-span-2">
         {/* Instagram's own profile embed: it always shows the 6 newest posts.
-            Its height is a fixed header and footer plus two rows of square,
-            third-width tiles. */}
+            Its height is two rows of square, third-width tiles plus a header
+            and footer, which Instagram makes taller above 480px. */}
         <iframe
           src={`${profileUrl}embed/`}
           title={`Latest Instagram posts from @${handle}`}
           loading="lazy"
-          className="block h-[calc(66.667cqw+12.5rem)] w-full rounded-sm bg-card/40 sm:h-[calc(66.667cqw+14rem)]"
+          className="block h-[calc(66.667cqw+12.5rem)] w-full rounded-sm bg-card/40 @min-[481px]:h-[calc(66.667cqw+14rem)]"
         />
       </div>
     </div>
